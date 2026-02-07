@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCore - Future of Learning</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" data-testid="main-navbar">
+        <div class="nav-container">
+            <div class="logo" data-testid="logo">
+                <i class="fas fa-rocket"></i>
+                <span>Edu<span class="highlight">Core</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" data-testid="nav-home">Home</a>
+                <a href="#courses" data-testid="nav-courses">Courses</a>
+                <a href="#my-learning" data-testid="nav-mylearning">My Learning</a>
+                <a href="#about" data-testid="nav-about">About</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-outline" data-testid="login-btn">
+                    <i class="fas fa-user"></i> Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home" data-testid="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title" data-testid="hero-title">
+                Master Coding in the
+                <span class="gradient-text">Neon Age</span>
+            </h1>
+            <p class="hero-subtitle" data-testid="hero-subtitle">
+                Explore 35+ cutting-edge courses with AI-powered learning paths. Built for developers, by developers.
+            </p>
+            <div class="hero-actions">
+                <button class="btn-primary" data-testid="explore-courses-btn" onclick="document.getElementById('courses').scrollIntoView({behavior: 'smooth'})">
+                    <i class="fas fa-rocket"></i> Explore Courses
+                </button>
+                <button class="btn-secondary" data-testid="watch-demo-btn">
+                    <i class="fas fa-play"></i> Watch Demo
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item" data-testid="stat-courses">
+                    <div class="stat-number">35+</div>
+                    <div class="stat-label">Expert Courses</div>
+                </div>
+                <div class="stat-item" data-testid="stat-students">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Active Learners</div>
+                </div>
+                <div class="stat-item" data-testid="stat-hours">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Hours Content</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card card-1"></div>
+            <div class="floating-card card-2"></div>
+            <div class="floating-card card-3"></div>
+        </div>
+    </section>
+
+    <!-- Filters & Search -->
+    <section class="filters-section" id="courses" data-testid="filters-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-testid="courses-title">Featured Courses</h2>
+                <p data-testid="courses-subtitle">Choose your path to mastery</p>
+            </div>
+            
+            <div class="filters-container">
+                <div class="search-box" data-testid="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" data-testid="search-input" placeholder="Search courses...">
+                </div>
+                
+                <div class="filter-group">
+                    <div class="filter-label">Category:</div>
+                    <select id="categoryFilter" data-testid="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="web">Web Development</option>
+                        <option value="programming">Programming</option>
+                        <option value="data">Data Science & AI</option>
+                        <option value="mobile">Mobile Development</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <div class="filter-label">Level:</div>
+                    <select id="levelFilter" data-testid="level-filter">
+                        <option value="all">All Levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Grid -->
+    <section class="courses-section">
+        <div class="container">
+            <div class="courses-grid" id="coursesGrid" data-testid="courses-grid">
+                <!-- Courses will be dynamically loaded here -->
+            </div>
+            <div class="no-results" id="noResults" data-testid="no-results" style="display: none;">
+                <i class="fas fa-search"></i>
+                <p>No courses found matching your criteria</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Learning Section -->
+    <section class="my-learning-section" id="my-learning" data-testid="my-learning-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-testid="my-learning-title">My Learning Journey</h2>
+                <p data-testid="my-learning-subtitle">Track your progress and continue where you left off</p>
+            </div>
+            <div class="enrolled-courses" id="enrolledCourses" data-testid="enrolled-courses">
+                <div class="empty-state" data-testid="empty-state">
+                    <i class="fas fa-graduation-cap"></i>
+                    <p>No enrolled courses yet. Start learning today!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about" data-testid="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 data-testid="about-title">Why Choose <span class="gradient-text">EduCore</span>?</h2>
+                    <p data-testid="about-description">
+                        EduCore is an advanced EdTech platform designed with a futuristic approach to learning. 
+                        Our platform combines stunning UI/UX with powerful features to deliver an unmatched learning experience.
+                    </p>
+                    <div class="features-grid">
+                        <div class="feature-item" data-testid="feature-ai">
+                            <i class="fas fa-robot"></i>
+                            <h3>AI-Powered Chatbot</h3>
+                            <p>Get instant support and course recommendations</p>
+                        </div>
+                        <div class="feature-item" data-testid="feature-progress">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Progress Tracking</h3>
+                            <p>Monitor your learning journey in real-time</p>
+                        </div>
+                        <div class="feature-item" data-testid="feature-courses">
+                            <i class="fas fa-code"></i>
+                            <h3>35+ Courses</h3>
+                            <p>Comprehensive catalog across all tech domains</p>
+                        </div>
+                        <div class="feature-item" data-testid="feature-ui">
+                            <i class="fas fa-palette"></i>
+                            <h3>Modern UI/UX</h3>
+                            <p>Beautiful dark theme with neon accents</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" data-testid="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-rocket"></i>
+                        <span>Edu<span class="highlight">Core</span></span>
+                    </div>
+                    <p>Building the future of education, one course at a time.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Platform</h4>
+                        <a href="#courses">Courses</a>
+                        <a href="#my-learning">My Learning</a>
+                        <a href="#about">About</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Support</h4>
+                        <a href="#" data-testid="help-center-link">Help Center</a>
+                        <a href="#" data-testid="contact-link">Contact</a>
+                        <a href="#" data-testid="faq-link">FAQ</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Connect</h4>
+                        <a href="https://www.youtube.com/@EducoreOfficial" target="_blank" data-testid="youtube-link"><i class="fab fa-youtube"></i> YouTube</a>
+                        <a href="https://www.linkedin.com/in/edu-core-27913b3ab/" target="_blank" data-testid="linkedin-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                        <a href="https://t.me/+-M5ZUjRVi243NmM1" target="_blank" data-testid="telegram-link"><i class="fab fa-telegram"></i> Telegram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EduCore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Floating Button -->
+    <button class="chatbot-btn" id="chatbotBtn" data-testid="chatbot-btn">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <!-- Chatbot Modal -->
+    <div class="chatbot-modal" id="chatbotModal" data-testid="chatbot-modal">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fas fa-robot"></i>
+                <span>EduBot Assistant</span>
+            </div>
+            <button class="close-btn" id="closeChatbot" data-testid="close-chatbot">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages" data-testid="chatbot-messages">
+            <div class="bot-message" data-testid="welcome-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>Hello! I'm EduBot, your learning assistant. How can I help you today?</p>
+                    <div class="quick-actions">
+                        <button class="quick-btn" data-action="recommend" data-testid="quick-recommend">Recommend Courses</button>
+                        <button class="quick-btn" data-action="progress" data-testid="quick-progress">Check Progress</button>
+                        <button class="quick-btn" data-action="enroll" data-testid="quick-enroll">How to Enroll</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" data-testid="chatbot-input" placeholder="Ask me anything...">
+            <button id="sendMessage" data-testid="send-message">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
